@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import Page from '@/app/page';
 import { formatPeriod } from '@/components/TimelineCondensed';
-import { CV } from '@/content/contact';
+import { CV, CV_EN } from '@/content/contact';
 import { experience } from '@/content/experience';
 import { getAllProjects } from '@/lib/projects';
 
@@ -301,6 +301,7 @@ describe('Home — contato', () => {
       'https://www.linkedin.com/in/luiz-dev',
       'https://github.com/FreitasAssis',
       CV.href,
+      CV_EN.href,
     ]);
   });
 
@@ -331,16 +332,14 @@ describe('Home — contato', () => {
     expect(container.querySelector('input')).toBeNull();
   });
 
-  it('baixa o CV, com a data no nome do arquivo', async () => {
-    // A data mora no nome do arquivo porque é o único dos dois lugares (nome ou
-    // rodapé do PDF) que o visitante vê antes de abrir — e porque o arquivo
-    // continua datado na pasta de Downloads de quem recebeu.
+  it('baixa o CV, sem data no nome do arquivo', async () => {
+    // Data no nome envelhece o CV à vista de quem baixa.
     await renderHome();
     const contato = section(/contato/i);
     expect(within(contato).queryByText(/\{\{ *CV em PDF/i)).toBeNull();
     const cv = within(contato).getByRole('link', { name: CV.label });
     expect(cv).toHaveAttribute('href', CV.href);
-    expect(CV.href).toMatch(/^\/cv\/luiz-freitas-\d{4}-\d{2}\.pdf$/);
+    expect(CV.href).toBe('/cv/luiz-freitas.pdf');
   });
 
   it('não publica telefone nem WhatsApp', async () => {

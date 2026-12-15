@@ -1,6 +1,6 @@
 name: Verificar
 
-# A `main` publica sozinha na Cloudflare. Sem este workflow, os 297 testes
+# A `main` publica sozinha na Cloudflare. Sem este workflow, os 298 testes
 # unitários e os 142 de ponta a ponta só rodariam na máquina de quem editou — o
 # que não protege nada assim que o deploy é automático.
 #
@@ -38,7 +38,7 @@ jobs:
       # vai ao ar.
       - run: npm ci
 
-      # typecheck + lint + 297 unitários + build.
+      # typecheck + lint + 298 unitários + build.
       - run: npm run verify
 
       # Só o Chromium: é o único projeto declarado no playwright.config.ts.

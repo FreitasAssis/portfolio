@@ -12,8 +12,12 @@
 # sem substituto), então vai para a home: redirect para conteúdo não equivalente
 # é pior em teoria e muito melhor que uma parede de 404.
 #
-# tests/e2e/deploy.spec.ts confere que as três chegam ao `out/`.
+# O CV já teve a data no nome. O endereço datado foi para e-mails e
+# candidaturas que não dá para editar, então ele segue apontando para o atual.
+#
+# tests/e2e/deploy.spec.ts confere que todas chegam ao `out/`.
 
 /about          /sobre      301
 /projects       /projetos   301
 /testimonials   /           301
+/cv/luiz-freitas-2026-07.pdf   /cv/luiz-freitas.pdf   301

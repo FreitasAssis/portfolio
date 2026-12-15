@@ -46,18 +46,23 @@ export const experience: readonly Experience[] = [
     end: null,
     mode: 'Remoto',
     built:
-      'Plataforma educacional da rede pública do Paraná, em arquitetura de microsserviços. Atuo de back-end a mobile, num time de 6 desenvolvedores e 1 designer, todos full stack. Entrei como sênior de back-end.',
+      'Plataforma educacional da rede pública do Paraná, em arquitetura de microsserviços. Atuo de back-end a mobile, num time de 6 desenvolvedores e 1 designer. Sou responsável pela Trilha de Conhecimento, núcleo do sistema, que rege a experiência do aluno e dos demais perfis de acesso, e pela integração com a API do Estado do Paraná, que atualiza nossa base diariamente e já está preparada para receber outros clientes. Uso IA (Claude) no desenvolvimento diário, com revisão de código.',
     impact:
-      'Cerca de 400.000 usuários entre alunos, professores e gestores de escolas e núcleos escolares. Acompanho o produto desde a concepção — comecei nele ainda pela consultoria e fui convidado a integrar o time próprio do cliente. Sou a referência técnica a quem a gestão passa as demandas de maior complexidade e a quem os desenvolvedores pleno e júnior recorrem.',
+      'Cerca de 400 mil alunos, professores e gestores usam a plataforma. Otimizei consultas lentas e acelerei o carregamento de telas: algumas passaram de mais de 1 minuto para poucos milissegundos. Acompanho o produto desde a concepção — comecei nele pela consultoria e fui convidado a integrar o time próprio do cliente, como sênior de back-end. Sou a referência técnica a quem a gestão passa as demandas de maior complexidade, e apoio os desenvolvedores pleno e júnior com revisão detalhada de código e pair programming.',
     stack: [
       'TypeScript',
       'Node.js',
-      'React',
+      'React / Next.js',
       'React Native',
       'PostgreSQL',
+      'APIs REST',
       'microsserviços',
       'Docker',
       'AWS',
+      'CI/CD',
+      'testes automatizados',
+      'Grafana',
+      'Honeycomb',
     ],
     thread: 'plataforma-analytica',
   },
@@ -78,6 +83,7 @@ export const experience: readonly Experience[] = [
       'React',
       'React Native',
       'microsserviços',
+      'AWS',
       'integrações com APIs de terceiros',
     ],
     thread: 'plataforma-analytica',
@@ -102,12 +108,23 @@ export const experience: readonly Experience[] = [
     mode: 'Natal, RN',
     parallel: 'ez.devs e Opah IT, de mar a dez/2021',
     built:
-      'Startup de cashback em compras de supermercado, com três sócios e um único desenvolvedor antes da minha entrada. Internalizei o aplicativo em React Native, até então mantido por fornecedor terceirizado, e assumi sua evolução. Atuei também na API em Ruby on Rails, na área administrativa e nas integrações com serviços de terceiros.',
+      'Startup de cashback em compras de supermercado, com três sócios e um único desenvolvedor antes da minha entrada. Internalizei o aplicativo em React Native, até então mantido por fornecedor terceirizado, e assumi sua evolução. Atuei também na API em Ruby on Rails, com filas em Sidekiq, na área administrativa e nas integrações com serviços de terceiros.',
     // Sem número de usuários, e há teste: a base era pequena e o número
     // enfraquece justamente onde o escopo fortalece.
     impact:
       'Integração com o Nota Potiguar, programa da Secretaria de Tributação do Rio Grande do Norte.',
-    stack: ['React Native', 'Ruby on Rails', 'PostgreSQL', 'Sidekiq', 'Docker', 'Heroku', 'Scrum'],
+    stack: [
+      'React Native',
+      'Ruby on Rails',
+      'PostgreSQL',
+      'APIs REST',
+      'Sidekiq',
+      'Docker',
+      'Heroku',
+      'CI/CD',
+      'testes automatizados',
+      'Scrum',
+    ],
   },
   {
     company: 'IFRN',

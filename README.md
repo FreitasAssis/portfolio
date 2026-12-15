@@ -56,7 +56,7 @@ npm run dev          # http://localhost:3000
 ## Verificando
 
 ```bash
-npm run verify       # typecheck + lint + 297 testes + build
+npm run verify       # typecheck + lint + 298 testes + build
 npm run test:e2e     # 142 testes de ponta a ponta, contra o export estático
 ```
 

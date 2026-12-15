@@ -15,6 +15,20 @@ function LinkItem({ link }: { readonly link: ContactLink }) {
       >
         {link.label}
       </a>
+      {link.alternate && (
+        <>
+          {' · '}
+          <a
+            href={link.alternate.href}
+            hrefLang={link.alternate.lang}
+            lang={link.alternate.lang}
+            className="text-accent-text underline underline-offset-4"
+            {...(link.download ? { download: true } : {})}
+          >
+            {link.alternate.label}
+          </a>
+        </>
+      )}
     </li>
   );
 }

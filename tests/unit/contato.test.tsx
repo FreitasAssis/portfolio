@@ -5,7 +5,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import ContatoPage from '@/app/contato/page';
-import { CONTACT_LINKS, CV, EMAIL } from '@/content/contact';
+import { CONTACT_LINKS, CV, CV_EN, EMAIL } from '@/content/contact';
 import { caminhoDoArquivo } from '../helpers/next-image';
 
 /**
@@ -42,9 +42,12 @@ describe('/contato — os quatro canais', () => {
       'https://www.linkedin.com/in/luiz-dev',
       'https://github.com/FreitasAssis',
       CV.href,
+      CV_EN.href,
     ]);
     // E a página mostra exatamente o dado, sem link escrito à mão por cima.
-    expect(hrefs).toEqual(CONTACT_LINKS.map((l) => l.href));
+    expect(hrefs).toEqual(
+      CONTACT_LINKS.flatMap((l) => (l.alternate ? [l.href, l.alternate.href] : [l.href])),
+    );
   });
 
   it('não bifurca mais em "tenho uma vaga" / "tenho um projeto"', () => {
@@ -79,18 +82,31 @@ describe('/contato — o CV', () => {
     expect(link).toHaveAttribute('download');
   });
 
-  it('o nome do arquivo carrega a data, e o arquivo existe no repo', () => {
-    // A data pode ficar no nome do arquivo ou no rodapé do PDF. Está no nome
-    // porque é o único dos dois que o visitante vê antes de abrir — e porque o
-    // arquivo continua datado na pasta de Downloads de quem recebeu.
-    expect(CV.href).toMatch(/^\/cv\/luiz-freitas-\d{4}-\d{2}\.pdf$/);
+  it('o nome do arquivo não carrega data, e os dois arquivos existem no repo', () => {
+    // Data no nome envelhece o CV à vista de quem baixa. O endereço datado de
+    // antes segue vivo por redirect em `public/_redirects`.
+    expect(CV.href).toBe('/cv/luiz-freitas.pdf');
+    expect(CV_EN.href).toBe('/cv/luiz-freitas-en.pdf');
     // Link de download quebrado não dá sintoma nenhum num export estático: o
     // build não confere `/public`, e o 404 só aparece pra quem clicou.
     // `process.cwd()` e não `import.meta.url`: sob o Vite o módulo de teste é
     // servido por uma URL que não é o caminho dele no disco, e o `existsSync`
     // sairia falso por motivo errado. O Vitest roda com a raiz do repo.
-    const arquivo = join(process.cwd(), 'public', CV.href);
-    expect(existsSync(arquivo)).toBe(true);
+    for (const { href } of [CV, CV_EN]) {
+      expect(existsSync(join(process.cwd(), 'public', href)), href).toBe(true);
+    }
+  });
+
+  it('a versão em inglês mora no item do CV, marcada como inglês', () => {
+    // É o mesmo documento em outra língua, não um quinto canal: os quatro itens
+    // da lista continuam quatro.
+    renderPagina();
+    const link = screen.getByRole('link', { name: CV_EN.label });
+    expect(link).toHaveAttribute('href', CV_EN.href);
+    expect(link).toHaveAttribute('lang', 'en');
+    expect(link).toHaveAttribute('hreflang', 'en');
+    expect(link).toHaveAttribute('download');
+    expect(link.closest('li')).toBe(screen.getByRole('link', { name: CV.label }).closest('li'));
   });
 });
 

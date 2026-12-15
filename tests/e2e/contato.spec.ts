@@ -9,7 +9,8 @@ import { expect, test } from '@playwright/test';
  * é a última coisa que se descobre estar quebrada.
  */
 
-const CV = '/cv/luiz-freitas-2026-07.pdf';
+const CV = '/cv/luiz-freitas.pdf';
+const CV_EN = '/cv/luiz-freitas-en.pdf';
 
 test('a página é uma lista de canais, sem triagem', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 800 });
@@ -21,32 +22,38 @@ test('a página é uma lista de canais, sem triagem', async ({ page }) => {
   const corpo = await page.locator('body').innerText();
   expect(corpo).not.toMatch(/Tenho uma vaga|Tenho um projeto|Escolha o caminho/i);
 
-  // Os quatro canais, na ordem. Escopo no `main`: o rodapé
-  // repete e-mail, GitHub e LinkedIn em toda página, e o que se mede aqui é o
-  // conteúdo da rota.
+  // Os quatro canais, na ordem; o CV em inglês mora no item do CV. Escopo no
+  // `main`: o rodapé repete e-mail, GitHub e LinkedIn em toda página, e o que
+  // se mede aqui é o conteúdo da rota.
+  await expect(page.locator('main li')).toHaveCount(4);
   const canais = page.locator('main a');
-  await expect(canais).toHaveCount(4);
   await expect(canais).toHaveText([
     'luiz_dev@outlook.com',
     'linkedin.com/in/luiz-dev',
     'github.com/FreitasAssis',
     'Baixar o CV em PDF',
+    'English version',
   ]);
 });
 
-test('o CV está publicado e responde 200', async ({ page, request }) => {
+test('os dois CVs estão publicados e respondem 200', async ({ page, request }) => {
   await page.goto('/contato');
-  const link = page.getByRole('link', { name: 'Baixar o CV em PDF' });
-  await expect(link).toHaveAttribute('href', CV);
+  for (const [nome, href] of [
+    ['Baixar o CV em PDF', CV],
+    ['English version', CV_EN],
+  ] as const) {
+    const link = page.getByRole('link', { name: nome });
+    await expect(link).toHaveAttribute('href', href);
 
-  const resposta = await request.get(CV);
-  expect(resposta.status()).toBe(200);
-  expect(resposta.headers()['content-type']).toBe('application/pdf');
-  // Um PDF de uma página de currículo tem dezenas de KB. Um arquivo vazio ou um
-  // HTML de 404 servido com o tipo errado passaria no status e falharia aqui.
-  const corpo = await resposta.body();
-  expect(corpo.byteLength).toBeGreaterThan(10_000);
-  expect(corpo.subarray(0, 5).toString('latin1')).toBe('%PDF-');
+    const resposta = await request.get(href);
+    expect(resposta.status(), href).toBe(200);
+    expect(resposta.headers()['content-type'], href).toBe('application/pdf');
+    // Um PDF de currículo tem dezenas de KB. Um arquivo vazio ou um HTML de 404
+    // servido com o tipo errado passaria no status e falharia aqui.
+    const corpo = await resposta.body();
+    expect(corpo.byteLength, href).toBeGreaterThan(10_000);
+    expect(corpo.subarray(0, 5).toString('latin1'), href).toBe('%PDF-');
+  }
 });
 
 test('o retrato vai ao ar, no recorte quadrado', async ({ page }) => {
