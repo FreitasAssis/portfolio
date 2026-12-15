@@ -141,7 +141,7 @@ test('o que ainda falta está escrito na tela, não escondido', async ({ page })
   await expect(page.getByText('{{ CV em PDF }}')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Baixar o CV em PDF' })).toHaveAttribute(
     'href',
-    /^\/cv\/luiz-freitas-\d{4}-\d{2}\.pdf$/,
+    '/cv/luiz-freitas.pdf',
   );
   // E nada de placeholder onde o dado já chegou.
   await expect(page.getByText(/URL do documento de decisões/)).toHaveCount(0);

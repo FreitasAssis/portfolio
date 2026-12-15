@@ -8,16 +8,27 @@ export const LINKEDIN = 'https://www.linkedin.com/in/luiz-dev';
 /**
  * O CV em PDF, gerado a partir de `docs/cv/luiz-freitas.html`.
  *
- * Quando for reemitido: troque o arquivo em `public/cv/` **com a data nova** e
- * atualize esta constante. `tests/unit/contato.test.tsx` confere que o nome
- * carrega a data e que o arquivo existe no disco — link de download quebrado não
- * dá sintoma nenhum num build estático.
+ * O nome não carrega data: data no nome envelhece o arquivo à vista de quem
+ * baixa. Quando for reemitido, sobrescreva o PDF em `public/cv/` no mesmo nome.
+ * O endereço datado de antes segue vivo em `public/_redirects`.
+ * `tests/unit/contato.test.tsx` confere que o arquivo existe no disco — link de
+ * download quebrado não dá sintoma nenhum num build estático.
  */
 export const CV = {
-  href: '/cv/luiz-freitas-2026-07.pdf',
+  href: '/cv/luiz-freitas.pdf',
   label: 'Baixar o CV em PDF',
   /** Vira o nome do arquivo salvo por quem baixa. */
-  filename: 'luiz-freitas-2026-07.pdf',
+  filename: 'luiz-freitas.pdf',
+} as const;
+
+/**
+ * O mesmo CV em inglês, gerado a partir de `docs/cv/luiz-freitas-en.html`. Não é
+ * um quinto canal: mora no item do CV, como alternativa dele.
+ */
+export const CV_EN = {
+  href: '/cv/luiz-freitas-en.pdf',
+  label: 'English version',
+  filename: 'luiz-freitas-en.pdf',
 } as const;
 
 export type ContactLink = {
@@ -26,6 +37,8 @@ export type ContactLink = {
   label: string;
   external?: boolean;
   download?: boolean;
+  /** O mesmo destino em outra língua, no mesmo item da lista. */
+  alternate?: { href: string; label: string; lang: string };
 };
 
 /**
@@ -39,5 +52,10 @@ export const CONTACT_LINKS: readonly ContactLink[] = [
   { href: `mailto:${EMAIL}`, label: EMAIL },
   { href: LINKEDIN, label: 'linkedin.com/in/luiz-dev', external: true },
   { href: GITHUB, label: 'github.com/FreitasAssis', external: true },
-  { href: CV.href, label: CV.label, download: true },
+  {
+    href: CV.href,
+    label: CV.label,
+    download: true,
+    alternate: { href: CV_EN.href, label: CV_EN.label, lang: 'en' },
+  },
 ] as const;

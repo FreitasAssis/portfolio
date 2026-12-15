@@ -15,12 +15,13 @@ function regras(arquivo: string): string[] {
     .filter((linha) => linha.length > 0 && !linha.startsWith('#'));
 }
 
-test('os três redirects do site anterior chegam ao artefato', () => {
+test('os redirects do site anterior e do CV datado chegam ao artefato', () => {
   const linhas = regras('_redirects');
   expect(linhas).toEqual([
     '/about          /sobre      301',
     '/projects       /projetos   301',
     '/testimonials   /           301',
+    '/cv/luiz-freitas-2026-07.pdf   /cv/luiz-freitas.pdf   301',
   ]);
 });
 
@@ -37,7 +38,13 @@ test('todo destino de redirect existe no artefato', () => {
   // 404. O destino tem que ser uma página de verdade.
   for (const linha of regras('_redirects')) {
     const destino = linha.split(/\s+/)[1];
-    const arquivo = destino === '/' ? `${OUT}/index.html` : `${OUT}${destino}.html`;
+    // Destino com extensão é arquivo (o CV); sem extensão, é rota do export.
+    const arquivo =
+      destino === '/'
+        ? `${OUT}/index.html`
+        : /\.\w+$/.test(destino)
+          ? `${OUT}${destino}`
+          : `${OUT}${destino}.html`;
     expect(existsSync(arquivo), `${destino} (de "${linha}")`).toBe(true);
   }
 });
