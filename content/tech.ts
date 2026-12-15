@@ -8,24 +8,30 @@
  */
 export const LAYER_1 = [
   'TypeScript',
-  'Next.js / React',
-  'React Native / Expo',
   'Node.js',
+  'React / Next.js',
+  'React Native / Expo',
   'PostgreSQL',
+  'APIs REST',
+  'microsserviços',
   'Docker',
   'AWS',
+  'CI/CD',
+  'testes automatizados',
+  'observabilidade (Grafana, Honeycomb)',
+  'IA no desenvolvimento (Claude)',
 ] as const;
 
 /** Camada 2: "já entreguei em produção". */
 export const LAYER_2 = [
   'Ruby on Rails',
-  'Vue.js',
+  'Sidekiq',
+  'Vue.js / Nuxt',
   'Python / Django',
+  'MySQL',
   'MongoDB',
   'Firebase',
   'GCP',
-  'CI/CD',
-  'Microserviços',
   'Scrum',
 ] as const;
 

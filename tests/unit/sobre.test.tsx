@@ -258,9 +258,11 @@ describe('/sobre — retrato e formação', () => {
   it('mostra a formação sem nenhum dado de documento', () => {
     const { container } = renderPagina();
     const formacao = secao(/formação/i);
-    expect(formacao.textContent).toContain('Tecnólogo em Análise e Desenvolvimento de Sistemas');
+    expect(formacao.textContent).toContain(
+      'Graduação (Tecnólogo) em Análise e Desenvolvimento de Sistemas',
+    );
     expect(formacao.textContent).toContain('Universidade Potiguar (UnP)');
-    expect(formacao.textContent).toContain('conclusão em dezembro de 2022');
+    expect(formacao.textContent).toContain('2020 a dezembro de 2022');
 
     // Sem foto de documento, sem data de nascimento, sem RG — vale para a
     // página tanto quanto para o CV.

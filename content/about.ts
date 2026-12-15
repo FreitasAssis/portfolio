@@ -22,7 +22,7 @@ export const ABOUT_PARAGRAPHS: readonly [string, string, string, string, string]
  * palavras.
  */
 export const EDUCATION = {
-  degree: 'Tecnólogo em Análise e Desenvolvimento de Sistemas',
+  degree: 'Graduação (Tecnólogo) em Análise e Desenvolvimento de Sistemas',
   institution: 'Universidade Potiguar (UnP)',
-  conclusion: 'conclusão em dezembro de 2022',
+  conclusion: '2020 a dezembro de 2022',
 } as const;

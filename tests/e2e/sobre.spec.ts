@@ -107,7 +107,7 @@ test('as camadas de tecnologia se distinguem sem cor e sem ícone', async ({ pag
     .locator('section')
     .filter({ has: page.getByRole('heading', { name: 'Tecnologia' }) });
 
-  await expect(tecnologia.getByRole('listitem')).toHaveCount(7);
+  await expect(tecnologia.getByRole('listitem')).toHaveCount(13);
   await expect(tecnologia.getByText('React Native / Expo')).toBeVisible();
   await expect(tecnologia.locator('svg, img')).toHaveCount(0);
 
